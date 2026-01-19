@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شفافيه - نظام الإدارة الموحد</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+        
+        .primary-gradient {
+            background: linear-gradient(90deg, #1e40af 0%, #3b82f6 100%);
+        }
+        
+        .hover-transform {
+            transition: all 0.3s ease;
+        }
+        
+        .hover-transform:hover {
+            transform: translateY(-8px);
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: .5;
+            }
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e2e8f0;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            transform: translateY(-8px);
+        }
+        
+        .chart-container {
+            width: 100%;
+            height: 200px;
+            position: relative;
+        }
+        
+        .progress-bar {
+            height: 16px;
+            background: #1e293b;
+            border-radius: 9999px;
+            overflow: hidden;
+            display: flex;
+        }
+        
+        .progress-before {
+            background: #475569;
+            border-left: 1px solid #1e293b;
+        }
+        
+        .progress-after {
+            background: #3b82f6;
+        }
+        
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50">
+    <!-- Navigation -->
+    <nav>
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-blue-700 rounded-xl flex items-center justify-center text-white shadow-lg text-xl font-bold">
+                    ش
+                </div>
+                <div>
+                    <span class="text-xl font-bold text-slate-900 block leading-none">شفافيه</span>
+                    <span class="text-[10px] text-slate-500 font-semibold uppercase tracking-wider">نظام الإدارة الموحد</span>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center gap-8 text-slate-600 font-bold">
+                <a href="#overview" class="hover:text-blue-700 transition-colors">نظرة عامة</a>
+                <a href="#features" class="hover:text-blue-700 transition-colors">مكونات النظام</a>
+                <a href="#governance" class="hover:text-blue-700 transition-colors">الحوكمة</a>
+            </div>
+            <div class="text-blue-700 font-bold border-r pr-6 border-slate-200 hidden md:block">
+                إيجاز عرض النظام
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="overview" class="pt-32 pb-24 px-6 bg-gradient-to-b from-slate-100 to-slate-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="flex-1 text-right">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-100 text-blue-800 font-bold text-sm mb-6 border border-blue-200">
+                        <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+                        <span>عرض تقديمي لمجلس الإدارة</span>
+                    </div>
+                    <h1 class="text-4xl md:text-6xl font-black text-slate-900 mb-6 leading-tight">
+                        نظام <span class="text-blue-700">شفافيه</span> لإدارة استباقية وذكية
+                    </h1>
+                    <p class="text-xl text-slate-600 mb-8 leading-relaxed font-medium">
+                        نظام حوكمة متكامل يربط الإدارة بالموظفين والمهام والمالية في منصة واحدة شفافة، بهدف رفع الإنتاجية وتقليل الهدر المالي والإداري.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="flex items-center gap-2 bg-white px-5 py-3 rounded-xl border border-slate-200 shadow-sm">
+                            <i data-lucide="check-circle-2" class="text-green-500 w-5 h-5"></i>
+                            <span class="font-bold text-slate-700">حوكمة كاملة</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-white px-5 py-3 rounded-xl border border-slate-200 shadow-sm">
+                            <i data-lucide="check-circle-2" class="text-green-500 w-5 h-5"></i>
+                            <span class="font-bold text-slate-700">شفافية مالية</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-white px-5 py-3 rounded-xl border border-slate-200 shadow-sm">
+                            <i data-lucide="check-circle-2" class="text-green-500 w-5 h-5"></i>
+                            <span class="font-bold text-slate-700">بيانات لحظية</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex-1 w-full">
+                    <!-- Dashboard Preview -->
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-blue-600/10 rounded-[2rem] blur-2xl"></div>
+                        <div class="w-full max-w-6xl mx-auto bg-white rounded-3xl p-6 shadow-2xl overflow-hidden border border-slate-200 relative z-10">
+                            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4 border-b pb-4 border-slate-100">
+                                <div>
+                                    <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                                        لوحة الإدارة الشاملة (Admin Preview)
+                                        <i data-lucide="info" class="w-4 h-4 text-blue-500"></i>
+                                    </h2>
+                                    <p class="text-slate-500 text-xs font-medium">نموذج حي للبيانات اللحظية التي تظهر للإدارة العليا</p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <div class="px-3 py-1 bg-green-50 text-green-600 text-[10px] font-bold rounded-full border border-green-100 pulse-animation">متصل مباشر</div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                                <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 shadow-sm">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <div class="text-blue-600 opacity-80">
+                                            <i data-lucide="users" class="w-4 h-4"></i>
+                                        </div>
+                                        <span class="text-[10px] text-slate-400 font-bold">تحديث فوري</span>
+                                    </div>
+                                    <h4 class="text-xl font-black text-slate-800">42</h4>
+                                    <p class="text-slate-500 text-[10px] font-bold truncate">الموظفون حالياً</p>
+                                </div>
+                                <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 shadow-sm">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <div class="text-emerald-600 opacity-80">
+                                            <i data-lucide="clock" class="w-4 h-4"></i>
+                                        </div>
+                                        <span class="text-[10px] text-slate-400 font-bold">تحديث فوري</span>
+                                    </div>
+                                    <h4 class="text-xl font-black text-slate-800">315</h4>
+                                    <p class="text-slate-500 text-[10px] font-bold truncate">ساعات العمل اليوم</p>
+                                </div>
+                                <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 shadow-sm">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <div class="text-orange-600 opacity-80">
+                                            <i data-lucide="check-circle" class="w-4 h-4"></i>
+                                        </div>
+                                        <span class="text-[10px] text-slate-400 font-bold">تحديث فوري</span>
+                                    </div>
+                                    <h4 class="text-xl font-black text-slate-800">18</h4>
+                                    <p class="text-slate-500 text-[10px] font-bold truncate">المهام المنجزة</p>
+                                </div>
+                                <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 shadow-sm">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <div class="text-purple-600 opacity-80">
+                                            <i data-lucide="trending-up" class="w-4 h-4"></i>
+                                        </div>
+                                        <span class="text-[10px] text-slate-400 font-bold">تحديث فوري</span>
+                                    </div>
+                                    <h4 class="text-xl font-black text-slate-800">$24.5k</h4>
+                                    <p class="text-slate-500 text-[10px] font-bold truncate">إجمالي الرواتب</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                                <div class="lg:col-span-2 bg-slate-50 p-4 rounded-xl border border-slate-100 shadow-sm">
+                                    <h3 class="text-sm font-bold text-slate-800 mb-4">كفاءة الأقسام والإنتاجية</h3>
+                                    <div class="chart-container">
+                                        <canvas id="barChart"></canvas>
+                                    </div>
+                                </div>
+
+                                <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 shadow-sm">
+                                    <h3 class="text-sm font-bold text-slate-800 mb-4">موقف المهام الجارية</h3>
+                                    <div class="chart-container">
+                                        <canvas id="pieChart"></canvas>
+                                    </div>
+                                    <div class="flex gap-2 mt-4 justify-center">
+                                        <div class="flex items-center gap-1 text-[9px] font-bold">
+                                            <div class="w-2 h-2 rounded-full bg-green-500"></div>
+                                            <span>مكتملة</span>
+                                        </div>
+                                        <div class="flex items-center gap-1 text-[9px] font-bold">
+                                            <div class="w-2 h-2 rounded-full bg-blue-500"></div>
+                                            <span>قيد التنفيذ</span>
+                                        </div>
+                                        <div class="flex items-center gap-1 text-[9px] font-bold">
+                                            <div class="w-2 h-2 rounded-full bg-orange-500"></div>
+                                            <span>في الانتظار</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-24 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-black text-slate-900 mb-4">المكونات الرئيسية لنظام "شفافيه"</h2>
+                <div class="w-24 h-1.5 bg-blue-600 mx-auto rounded-full"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="feature-card hover-transform">
+                    <div class="w-16 h-16 rounded-2xl bg-blue-600 flex items-center justify-center mb-6 text-white shadow-lg">
+                        <i data-lucide="message-square" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-slate-800">1. نظام التواصل الموحد (Chats)</h3>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-start gap-2 text-slate-600">
+                            <span class="text-blue-500 mt-1">•</span>
+                            <span>قنوات تواصل رسمية موثقة</span>
+                        </li>
+                        <li class="flex items-start gap-2 text-slate-600">
+                            <span class="text-blue-500 mt-1">•</span>
+                            <span>غرف نقاش مخصصة للأقسام</span>
+                        </li>
+                        <li class="flex items-start gap-2 text-slate-600">
+                            <span class="text-blue-500 mt-1">•</span>
+                            <span>مراسلات مباشرة بين الإدارة والموظفين</span>
+                        </li>
+                    </ul>
+                    <div class="pt-6 border-t border-slate-50">
+                        <p class="text-sm font-semibold text-blue-600 mb-2">القيمة للإدارة:</p>
+                        <p class="text-slate-700 italic leading-relaxed">القضاء التام على تشتت القرار في (واتساب)، وضمان أرشفة كافة التوجيهات الإدارية داخل بيئة العمل الرسمية.</p>
+                    </div>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="feature-card hover-transform">
+                    <div class="w-16 h-16 rounded-2xl bg-emerald-600 flex items-center justify-center mb-6 text-white shadow-lg">
+                        <i data-lucide="clock" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-slate-800">2. الرقابة الذكية على الحضور</h3>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-start gap-2 text-slate-600">
+                            <span class="text-blue-500 mt-1">•</span>
+                            <span>تسجيل دقيق بالثانية (Biometric/Geofencing)</span>
+                        </li>
+                        <li class="flex items-start gap-2 text-slate-600">
+                            <span class="text-blue-500 mt-1">•</span>
+                            <span>تتبع النوبات (Shifts) بشكل آلي</span>
+                        </li>
+                        <li class="flex items-start gap-2 text-slate-600">
+                            <span class="text-blue-500 mt-1">•</span>
+                            <span>تقارير انضباط يومية وأسبوعية</span>
+                        </li>
+                    </ul>
+                    <div class="pt-6 border-t border-slate-50">
+                        <p class="text-sm font-semibold text-blue-600 mb-2">القيمة للإدارة:</p>
+                        <p class="text-slate-700 italic leading-relaxed">منع التلاعب في سجلات الحضور، ومعرفة من يتواجد على رأس عمله فعلياً، مما يرفع معدلات الانضباط الوظيفي.</p>
+                    </div>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="feature-card hover-transform">
+                    <div class="w-16 h-16 rounded-2xl bg-orange-600 flex items-center justify-center mb-6 text-white shadow-lg">
+                        <i data-lucide="target" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-slate-800">3. إدارة المهام والأداء</h3>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-start gap-2 text-slate-600">
+                            <span class="text-blue-500 mt-1">•</span>
+                            <span>تعيين مهام ذكية بتواريخ تسليم</span>
+                        </li>
+                        <li class="flex items-start gap-2 text-slate-600">
+                            <span class="text-blue-500 mt-1">•</span>
+                            <span>نظام تتبع الحالات (انتظار - تنفيذ - إنجاز)</span>
+                        </li>
+                        <li class="flex items-start gap-2 text-slate-600">
+                            <span class="text-blue-500 mt-1">•</span>
+                            <span>مصفوفة مسؤوليات واضحة لكل فرد</span>
+                        </li>
+                    </ul>
+                    <div class="pt-6 border-t border-slate-50">
+                        <p class="text-sm font-semibold text-blue-600 mb-2">القيمة للإدارة:</p>
+                        <p class="text-slate-700 italic leading-relaxed">رؤية حالة العمل لحظياً، تقليل الأعذار والتأخير، وقياس الإنتاجية بناءً على مخرجات حقيقية لا مجرد ساعات حضور.</p>
+                    </div>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="feature-card hover-transform">
+                    <div class="w-16 h-16 rounded-2xl bg-purple-600 flex items-center justify-center mb-6 text-white shadow-lg">
+                        <i data-lucide="wallet" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-slate-800">4. الحوكمة المالية والرواتب</h3>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-start gap-2 text-slate-600">
+                            <span class="text-blue-500 mt-1">•</span>
+                            <span>ربط آلي بين ساعات العمل والراتب</span>
+                        </li>
+                        <li class="flex items-start gap-2 text-slate-600">
+                            <span class="text-blue-500 mt-1">•</span>
+                            <span>حساب دقيق للإضافي والخصومات</span>
+                        </li>
+                        <li class="flex items-start gap-2 text-slate-600">
+                            <span class="text-blue-500 mt-1">•</span>
+                            <span>أرشفة إلكترونية لجميع السندات المالية</span>
+                        </li>
+                    </ul>
+                    <div class="pt-6 border-t border-slate-50">
+                        <p class="text-sm font-semibold text-blue-600 mb-2">القيمة للإدارة:</p>
+                        <p class="text-slate-700 italic leading-relaxed">تحقيق شفافية مالية مطلقة، تقليل النزاعات مع الموظفين حول المستحقات، وتحكم كامل في بنود المصروفات.</p>
+                    </div>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="feature-card hover-transform md:col-span-2 lg:col-span-1">
+                    <div class="w-16 h-16 rounded-2xl bg-indigo-600 flex items-center justify-center mb-6 text-white shadow-lg">
+                        <i data-lucide="layout-dashboard" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-slate-800">5. مركز القيادة (Admin Panel)</h3>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-start gap-2 text-slate-600">
+                            <span class="text-blue-500 mt-1">•</span>
+                            <span>لوحة معلومات (Dashboard) شاملة</span>
+                        </li>
+                        <li class="flex items-start gap-2 text-slate-600">
+                            <span class="text-blue-500 mt-1">•</span>
+                            <span>إحصائيات الأداء الكلي للشركة</span>
+                        </li>
+                        <li class="flex items-start gap-2 text-slate-600">
+                            <span class="text-blue-500 mt-1">•</span>
+                            <span>إدارة الدورة الشهرية بضغطة واحدة</span>
+                        </li>
+                    </ul>
+                    <div class="pt-6 border-t border-slate-50">
+                        <p class="text-sm font-semibold text-blue-600 mb-2">القيمة للإدارة:</p>
+                        <p class="text-slate-700 italic leading-relaxed">توفير وقت وجهد الإدارة المالية، وتزويد الإدارة العليا ببيانات حقيقية تدعم اتخاذ القرارات الاستراتيجية.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Governance Section -->
+    <section id="governance" class="py-24 px-6 bg-slate-900 text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-blue-600/5 skew-x-12 transform translate-x-32"></div>
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                <div>
+                    <h2 class="text-3xl md:text-5xl font-black mb-8 leading-tight">
+                        ماذا سيجني مجلس الإدارة <br />
+                        من تطبيق "شفافيه"؟
+                    </h2>
+                    <div class="space-y-12">
+                        <!-- Strategic Benefits -->
+                        <div>
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="p-3 bg-blue-600 rounded-2xl">
+                                    <i data-lucide="shield-check" class="text-white w-6 h-6"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold">فوائد استراتيجية لمجلس الإدارة</h3>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="flex items-center gap-3 bg-slate-800/50 p-4 rounded-xl border border-slate-700">
+                                    <i data-lucide="check-circle-2" class="text-blue-500 shrink-0 w-[18px] h-[18px]"></i>
+                                    <span class="font-medium text-slate-200">تعزيز ثقافة المساءلة والحوكمة</span>
+                                </div>
+                                <div class="flex items-center gap-3 bg-slate-800/50 p-4 rounded-xl border border-slate-700">
+                                    <i data-lucide="check-circle-2" class="text-blue-500 shrink-0 w-[18px] h-[18px]"></i>
+                                    <span class="font-medium text-slate-200">رفع كفاءة التشغيل بنسبة تصل لـ 40%</span>
+                                </div>
+                                <div class="flex items-center gap-3 bg-slate-800/50 p-4 rounded-xl border border-slate-700">
+                                    <i data-lucide="check-circle-2" class="text-blue-500 shrink-0 w-[18px] h-[18px]"></i>
+                                    <span class="font-medium text-slate-200">بناء (مصدر وحيد للحقيقة) للبيانات</span>
+                                </div>
+                                <div class="flex items-center gap-3 bg-slate-800/50 p-4 rounded-xl border border-slate-700">
+                                    <i data-lucide="check-circle-2" class="text-blue-500 shrink-0 w-[18px] h-[18px]"></i>
+                                    <span class="font-medium text-slate-200">تقليل الهدر المالي الناتج عن سوء الإدارة</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Work Environment Development -->
+                        <div>
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="p-3 bg-blue-600 rounded-2xl">
+                                    <i data-lucide="briefcase" class="text-white w-6 h-6"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold">تطوير بيئة العمل</h3>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="flex items-center gap-3 bg-slate-800/50 p-4 rounded-xl border border-slate-700">
+                                    <i data-lucide="check-circle-2" class="text-blue-500 shrink-0 w-[18px] h-[18px]"></i>
+                                    <span class="font-medium text-slate-200">وضوح المهام والمسؤوليات للجميع</span>
+                                </div>
+                                <div class="flex items-center gap-3 bg-slate-800/50 p-4 rounded-xl border border-slate-700">
+                                    <i data-lucide="check-circle-2" class="text-blue-500 shrink-0 w-[18px] h-[18px]"></i>
+                                    <span class="font-medium text-slate-200">تحسين جودة التواصل الداخلي</span>
+                                </div>
+                                <div class="flex items-center gap-3 bg-slate-800/50 p-4 rounded-xl border border-slate-700 sm:col-span-2">
+                                    <i data-lucide="check-circle-2" class="text-blue-500 shrink-0 w-[18px] h-[18px]"></i>
+                                    <span class="font-medium text-slate-200">بيئة عمل قائمة على العدالة والبيانات</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Performance Comparison Chart -->
+                <div class="bg-white/5 backdrop-blur-lg p-10 rounded-[3rem] border border-white/10">
+                    <div class="text-center mb-10">
+                        <i data-lucide="gantt-chart" class="w-12 h-12 text-blue-500 mx-auto mb-4"></i>
+                        <h3 class="text-2xl font-bold">التحول الرقمي مع شفافيه</h3>
+                        <p class="text-slate-400">مقارنة الكفاءة الإدارية</p>
+                    </div>
+                    <div class="space-y-6">
+                        <!-- Decision Speed -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-sm font-bold">
+                                <span class="text-slate-400">قبل النظام</span>
+                                <span>سرعة اتخاذ القرار</span>
+                                <span class="text-blue-400">بعد النظام</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-before" style="width: 20%"></div>
+                                <div class="progress-after" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Data Accuracy -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-sm font-bold">
+                                <span class="text-slate-400">قبل النظام</span>
+                                <span>دقة البيانات المالية</span>
+                                <span class="text-blue-400">بعد النظام</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-before" style="width: 45%"></div>
+                                <div class="progress-after" style="width: 55%"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Employee Discipline -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-sm font-bold">
+                                <span class="text-slate-400">قبل النظام</span>
+                                <span>انضباط الموظفين</span>
+                                <span class="text-blue-400">بعد النظام</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-before" style="width: 60%"></div>
+                                <div class="progress-after" style="width: 30%"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Documentation -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-sm font-bold">
+                                <span class="text-slate-400">قبل النظام</span>
+                                <span>توثيق العمليات</span>
+                                <span class="text-blue-400">بعد النظام</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-before" style="width: 30%"></div>
+                                <div class="progress-after" style="width: 70%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="mt-10 text-center text-slate-400 text-sm italic">
+                        * أرقام تقديرية بناءً على دراسات كفاءة نظم الحوكمة الرقمية
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Now Section -->
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-5xl mx-auto">
+            <div class="bg-slate-50 border-2 border-dashed border-slate-200 rounded-[3rem] p-12 text-center">
+                <i data-lucide="zap" class="w-12 h-12 text-orange-500 mx-auto mb-6"></i>
+                <h2 class="text-3xl font-black text-slate-900 mb-6">لماذا نعتبر "شفافيه" ضرورة حتمية الآن؟</h2>
+                <p class="text-xl text-slate-600 mb-10 leading-relaxed max-w-3xl mx-auto">
+                    في السوق المتسارع، الشركات التي لا تعتمد على <span class="text-blue-700 font-bold">بيانات دقيقة ولحظية</span> تخسر تدريجياً وقتها وأموالها وأفضل كوادرها. هذا النظام يحول الإدارة من حالة "رد الفعل" وملاحقة المشاكل، إلى حالة <span class="text-green-600 font-bold">القيادة الاستباقية الذكية</span>.
+                </p>
+                <div class="flex flex-col md:flex-row justify-center gap-12 text-right">
+                    <div class="flex-1 p-6 bg-red-50 rounded-2xl">
+                        <h4 class="font-bold text-red-700 mb-3">بدون نظام شفافيه:</h4>
+                        <ul class="text-slate-600 space-y-2 text-sm">
+                            <li>• قرارات مبنية على انطباعات لا حقائق.</li>
+                            <li>• تشتت الأوامر الإدارية في تطبيقات شخصية.</li>
+                            <li>• نزاعات مستمرة حول الرواتب والحضور.</li>
+                        </ul>
+                    </div>
+                    <div class="flex-1 p-6 bg-green-50 rounded-2xl">
+                        <h4 class="font-bold text-green-700 mb-3">باستخدام نظام شفافيه:</h4>
+                        <ul class="text-slate-600 space-y-2 text-sm">
+                            <li>• وضوح كامل لمجلس الإدارة حول كل التفاصيل.</li>
+                            <li>• عدالة وشفافية مطلقة مع الكادر الوظيفي.</li>
+                            <li>• نمو منظم ومستدام مبني على الأرقام.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Summary -->
+    <section class="py-20 px-6">
+        <div class="max-w-4xl mx-auto bg-blue-700 rounded-[2.5rem] p-12 text-white text-center shadow-2xl shadow-blue-200">
+            <h2 class="text-3xl font-bold mb-6">الخلاصة لمجلس الإدارة</h2>
+            <p class="text-xl text-blue-100 leading-relaxed mb-8">
+                نظام <strong>شفافيه</strong> المقترح ليس مجرد "برنامج كمبيوتر"، بل هو <strong>أداة حوكمة داخلية</strong> تضمن العدالة، الرقابة، والنمو. هو استثمار في بنية الشركة التحتية لضمان استمراريتها وتنافسيتها.
+            </p>
+            <div class="flex flex-wrap justify-center gap-6">
+                <span class="px-6 py-2 bg-white/10 rounded-full font-bold">حوكمة رقمية</span>
+                <span class="px-6 py-2 bg-white/10 rounded-full font-bold">عدالة مؤسسية</span>
+                <span class="px-6 py-2 bg-white/10 rounded-full font-bold">نمو مستدام</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="flex items-center justify-center gap-2 mb-4">
+                <div class="w-8 h-8 bg-blue-700 rounded-lg flex items-center justify-center text-white font-bold text-lg">ش</div>
+                <span class="font-bold text-slate-900">شفافيه</span>
+            </div>
+            <p class="text-slate-500 text-sm">عرض فني لمميزات نظام "شفافيه" - مخصص للعرض الداخلي فقط</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Initialize Charts
+        document.addEventListener('DOMContentLoaded', function() {
+            // Bar Chart
+            const barCtx = document.getElementById('barChart').getContext('2d');
+            new Chart(barCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['الإنتاجية', 'الحضور', 'المهام', 'الالتزام'],
+                    datasets: [{
+                        data: [85, 92, 78, 88],
+                        backgroundColor: ['#3b82f6', '#10b981', '#f59e0b', '#8b5cf6'],
+                        borderRadius: 6,
+                        borderSkipped: false,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            grid: {
+                                color: '#e2e8f0',
+                                drawBorder: false
+                            },
+                            ticks: {
+                                font: {
+                                    size: 10,
+                                    weight: 'bold'
+                                }
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                font: {
+                                    size: 10,
+                                    weight: 'bold'
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Pie Chart
+            const pieCtx = document.getElementById('pieChart').getContext('2d');
+            new Chart(pieCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['مكتملة', 'قيد التنفيذ', 'في الانتظار'],
+                    datasets: [{
+                        data: [45, 35, 20],
+                        backgroundColor: ['#10b981', '#3b82f6', '#f59e0b'],
+                        borderWidth: 0,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    cutout: '45%'
+                }
+            });
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
